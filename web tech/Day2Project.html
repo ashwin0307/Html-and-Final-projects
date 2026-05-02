@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    *{
+        box-sizing: border-box;
+    }
+    body{
+        margin: 0px;
+        font-family: Verdana;
+    }
+    h1{
+        position: fixed;
+        top: 0px;
+        width: 100px;
+        background: #3333;
+        text-align: center;
+        padding: 15px;
+        z-index: 100;
+    }
+    nav{
+        margin-top: 100px;
+        background: #de050555;
+        text-align: center;
+        padding: 30px;
+
+    }
+    nav a{
+        display: inline-block;
+        color: #341f1f;
+        margin: 20px;
+        cursor: pointer;
+    }
+    .container{
+     width: 90%;
+     margin: auto;
+     margin-top: 20px;
+    }
+    .sidebar{
+     float: left;
+     width: 20%;
+     background-color:bisque ;
+     padding: 20px;
+     margin: 10px;
+     text-align: center;    
+     }
+     .content{
+        float: left;
+        width: 75%;
+        background-color: goldenrod;
+        padding: 20px;
+        height: 300px;
+        overflow: auto;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.7);
+     }
+     .floating-box{
+        position: absolute;
+        margin-top: 10px;
+        top: 400px;
+        right: 10px;
+        width: 80px;
+        height: 80px;
+        background-color: white;
+        text-align: center;
+        line-height: 80px;
+     }
+     .row::after{
+        content: "";
+        display: block;
+        clear: both;
+     }
+     .debug{
+        background-color: aqua;
+        text-align: center;
+        padding: 20px;
+        margin-top: 20px;
+        color: black;
+        border: 2px solid red;
+     }
+</style>
+<body>
+    <header>
+        <h1>
+            My Bestie
+        </h1>
+    </header>
+     <nav>
+        <a href="#">Home</a>
+        <a href="#">Education</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+    </nav>
+    <div class="Container">
+        <div class="row">
+            <aside class="sidebar">
+                <h3>
+                    <p>Menu1</p>
+                    <p>Menu2</p>
+                    <p>Menu3</p>
+                    <p>Menu4</p>
+                </h3>
+                <section class="content">
+                    <h2>Main info profile</h2>
+                    <div class="floating-box">Box</div>
+                    <p>This is information about stude Db overflow
+                         This is information about stude Db overflow
+                         This is information about stude Db overflow
+                         This is information about stude Db overflow
+                    </p>
+                </section>
+
+            </aside>
+
+        </div>
+
+    </div>
+    <footer class="debug">
+    <p>@2026 My Page</p>
+    </footer>
+
+</body>
+</html>

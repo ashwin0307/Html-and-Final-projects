@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event</title>
+</head>
+<style>
+    body{
+        font-family: 'Courier New', Courier, monospace;
+    }
+    h2{
+            padding: 10px;
+            border-radius: 20;
+            align-items: center;
+            color: aliceblue;
+            background-color: black;
+        }
+
+        .box{
+            padding: 15px;
+            margin: 20px;
+            background-color: #ac67d3;
+        }
+
+        button{
+            padding: 10px;
+            margin: 8px 0;
+        }
+        input{
+            padding: 10px;
+            width: 250px;
+        }
+        li{
+            background-color: bisque;
+            margin: 20px;
+            padding: 10px;
+            list-style: none;
+        }
+</style>
+<body>
+    <h2>Event handling in js</h2>
+    <div id = "parent" class = "box">
+        parent <br><br>
+        <button id = " child" >
+            Click Me
+        </button>
+    </div><br>
+
+    <input type = "text" id = "inputbox" placeholder = "try to write">
+    <p id = "output"></p>
+    <ul id = "list">
+        <li>Item 1</li>
+        <li>Item 2</li>
+    </ul>
+
+</body>
+<script>
+    let output = document.getElementById("output");
+    let parent = document.getElementById("parent");
+    let button = document.getElementById("child");
+    let input = document.getElementById("inputbox");
+    let list = document.getElementById("list");
+
+    button.addEventListener("click", function(e) {
+        output.innerText = "Button Clicked";
+
+        console.log("target", e.target);
+        console.log("currenttarget", e.currentTarget);
+        e.stopPropagation();
+    });
+
+    button.addEventListener("mouseover", function() {
+        output.innerText = "Mouse over button";
+    });
+
+    button.addEventListener("mouseout", function() {
+        output.innerText = "Mouse left button";
+    });
+
+    list.addEventListener("click", function(e) {
+        console.log("target", e.terget);
+        console.log("currenttarget", e.currentTarget);
+        if(e.target.tagName==="LI") {
+            output.innerText = "clicked: "+e.target.innerText;
+        }
+    });
+</script>
+</html>

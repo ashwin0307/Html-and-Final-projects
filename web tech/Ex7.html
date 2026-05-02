@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Exercise 07</title>
+    <style>
+        body{
+            margin:0;
+            font-family: Arial;
+            background:#f5f5f5;
+        }
+        small{
+            font-size: 12px;
+        }
+        .header{
+            background: linear-gradient(to right, #000000, #3b3b3b);
+            color:white;
+            text-align:center;
+            padding:20px;
+            font-size:20px;
+            font-weight:bold;
+        }
+        .container{
+            display:flex;
+            justify-content:space-around;
+            padding:20px;
+            flex-wrap: nowrap;  
+        }
+        .card{
+            background:white;
+            width:30%;  
+            padding:15px;
+            border-radius:8px;
+            box-shadow:0 0 5px gray;
+            margin:10px;
+            text-align:center;
+        }
+
+        .card h3{
+            margin:0;
+        }
+
+        .card p{
+            font-size:14px;
+            color:gray;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        CSS Day 7 – Responsive Web Design
+        <br>
+        <small>Adapting layout for different screen sizes</small>
+    </div>
+
+    <div class="container">
+
+        <div class="card">
+            <h3>Fluid Layout</h3>
+            <p>Layout adjusts according to screen size using percentage widths.</p>
+        </div>
+
+        <div class="card">
+            <h3>Media Queries</h3>
+            <p>Change layout based on screen width using CSS conditions.</p>
+        </div>
+
+        <div class="card">
+            <h3>Mobile First</h3>
+            <p>Design starts for mobile and scales up for larger devices.</p>
+        </div>
+
+    </div>
+
+</body>
+</html>

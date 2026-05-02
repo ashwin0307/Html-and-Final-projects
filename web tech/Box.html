@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CSS Box Model Demo</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+
+        h2 {
+            text-align: center;
+            color: #0077b6;
+        }
+
+        .section {
+            background: white;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+        }
+
+        /* Padding */
+        .padding-box {
+            background-color: #cde7f0;
+            padding: 20px;
+        }
+
+        /* Border */
+        .border-box {
+            border: 3px solid #3498db;
+            padding: 10px;
+        }
+
+        /* Margin */
+        .margin-box {
+            background-color: #ffeaa7;
+            margin: 20px;
+            padding: 10px;
+        }
+
+        /* Display */
+        .inline {
+            display: inline;
+            background: lightgreen;
+            padding: 5px;
+        }
+
+        .block {
+            display: block;
+            background: #ff7675;
+            margin-top: 10px;
+            padding: 10px;
+        }
+
+        .inline-block {
+            display: inline-block;
+            background: #74b9ff;
+            padding: 10px;
+            margin: 5px;
+        }
+
+        /* Alignment */
+        .center-text {
+            text-align: center;
+            background: #81ecec;
+            padding: 10px;
+        }
+
+        .margin-center {
+            width: 200px;
+            margin: auto;
+            background: #55efc4;
+            padding: 10px;
+            text-align: center;
+        }
+
+        /* Image Styling */
+        img {
+            width: 200px;
+            display: block;
+            margin: 10px auto;
+            border-radius: 10px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <h2>CSS Day 3 - Box Model</h2>
+
+    <div class="section">
+        <h3>Padding</h3>
+        <div class="padding-box">Padding adds space inside the element</div>
+    </div>
+
+    <div class="section">
+        <h3>Border</h3>
+        <div class="border-box">Border surrounds the element</div>
+    </div>
+
+    <div class="section">
+        <h3>Margin</h3>
+        <div class="margin-box">Margin creates space outside the element</div>
+    </div>
+
+    <div class="section">
+        <h3>Display Property</h3>
+
+        <span class="inline">Inline</span>
+        <span class="inline">Inline</span>
+
+        <div class="block">Block</div>
+
+        <div>
+            <div class="inline-block">Box 1</div>
+            <div class="inline-block">Box 2</div>
+            <div class="inline-block">Box 3</div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h3>Alignment</h3>
+        <div class="center-text">This text is center aligned</div>
+
+        <div class="margin-center">Centered using margin auto</div>
+    </div>
+
+    <div class="section">
+        <h3>Image Styling</h3>
+        <img src="https://photographylife.com/nikon-z8-official-sample-photos" alt="sample image">
+    </div>
+
+</body>
+</html>

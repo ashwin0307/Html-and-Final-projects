@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RWD</title>
+</head>
+<style>
+     body{
+        margin: 0px; 
+        font-family: 'Courier New', Courier, monospace;
+        background-color: rgb(93,232,232);
+        }
+        header{
+            background-color: beige;
+            text-align: center;
+            color: black;
+            padding: 10px;
+        }
+        .nav{
+            display: none;
+            background-color: black;
+            padding: 20px;
+            text-align: center;
+        }
+        nav a{
+            color: aliceblue;
+            text-decoration: none;
+            margin: 10px;
+            font-weight: bold;
+        }
+        .container{
+            width: 90%;
+            margin: 20px auto;
+        }
+        .cards{
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+        .card{
+            background-color: aquamarine;
+            border: 8px double pink;
+            text-align: center;
+            font-weight: bold;
+        }
+        .car{
+            background-color: goldenrod;
+            border: 8px double pink;
+            text-align: center;
+            font-weight: bold;
+            font-weight: bold;
+            padding: 10px;
+        }
+        img{
+            max-width: 100%;
+            height: 100%;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+        footer{
+            background-color: brown;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            margin: 20px;
+        }
+        @media(min-width:768px){
+            .cards{
+            margin-bottom: 0;
+            }
+            nav{
+                display: block;
+            }
+            .container{
+                display: grid;
+                grid-template-columns: repeat(2,1fr);
+                gap: 20px;
+            }
+        }
+         @media(min-width:1024px){
+            header{
+                text-align: left;
+                padding: 20px 40px;
+            }
+            .container{
+                display: grid;
+                width: 1200px;
+                grid-template-columns: repeat(3,1fr);
+                gap: 20px;
+            }
+        }
+         @media(min-width:90px){
+            .cards{
+            grid-template-columns: repeat(1,1fr);
+            }
+        }
+</style>
+<body>
+    <header>
+    <h1>Responsive Web Design(RWD)</h1>
+    <p>Adapting Screen to every device(mobile,laptop,desktop,tablet)</p>
+    </header>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">About</a>
+        <a href="#">Service</a>
+        <a href="#">Contact</a>
+    </nav>
+    <main class="container">
+        <section class="cards">
+            <div class="car">
+            Mobile Foundation
+              <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" alt="Google image">
+            </div>
+            <div class="car">
+              Tablet Foundation
+              <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" alt="Google image">
+            </div>
+            <div class="car">
+             Desktop Foundation
+              <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" alt="Google image">
+            </div>
+            <div class="car">
+
+            </div>
+            <div class="car">
+
+            </div>
+            <div class="car">
+                
+            </div>
+            <div class="card">
+              content flows gracefully
+              <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" alt="Google image">
+            </div>
+               <div class="cards">
+             REach all user easily
+              <img src="https://upload.wikimedia.org/wikipedia/commons/0/06/Amazon_2024.svg" alt="Amazon image">
+            </div>
+            <div class="cards">
+              USER FRIENDLY NAVIGATION
+              <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg" alt="Microsoft image">
+            </div>
+        </section>
+
+    </main>
+</body>
+</html>

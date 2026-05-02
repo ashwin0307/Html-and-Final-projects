@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Font Showcase</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&family=Playfair+Display&family=Pacifico&family=Orbitron&display=swap" rel="stylesheet">
+
+    <style>
+        body{
+            margin:0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg,#1e3c72,#2a5298);
+            color:white;
+            text-align:center;
+        }
+
+        h1{
+            padding:20px;
+            font-size:40px;
+            background: rgba(0,0,0,0.4);
+            margin:0;
+        }
+
+        .container{
+            display:flex;
+            flex-wrap:wrap;
+            justify-content:center;
+            padding:20px;
+        }
+
+        .card{
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius:15px;
+            padding:20px;
+            margin:15px;
+            width:250px;
+            transition:0.3s;
+        }
+
+        .card:hover{
+            transform:translateY(-10px) scale(1.05);
+            box-shadow:0 10px 20px rgba(0,0,0,0.5);
+        }
+
+        .serif{
+            font-family: 'Playfair Display', serif;
+        }
+
+        .sans{
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .mono{
+            font-family: 'Courier New', monospace;
+        }
+
+        .cursive{
+            font-family: 'Pacifico', cursive;
+        }
+
+        .digital{
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .style{
+            font-style: italic;
+        }
+
+        .weight{
+            font-weight: 600;
+        }
+
+        .size{
+            font-size: 22px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>✨ Font Showcase ✨</h1>
+
+<div class="container">
+
+    <div class="card serif">
+        <h2>Serif Font</h2>
+        <p>Elegant and classic style</p>
+    </div>
+
+    <div class="card sans">
+        <h2>Sans-serif Font</h2>
+        <p>Clean and modern look</p>
+    </div>
+
+    <div class="card mono">
+        <h2>Monospace</h2>
+        <p>Fixed-width characters</p>
+    </div>
+
+    <div class="card cursive">
+        <h2>Cursive</h2>
+        <p>Stylish handwritten feel</p>
+    </div>
+
+    <div class="card digital">
+        <h2>Digital</h2>
+        <p>Futuristic font style</p>
+    </div>
+
+    <div class="card style">
+        <h2>Italic Style</h2>
+        <p>Slanted text effect</p>
+    </div>
+
+    <div class="card weight">
+        <h2>Bold Weight</h2>
+        <p>Strong emphasis text</p>
+    </div>
+
+    <div class="card size">
+        <h2>Large Size</h2>
+        <p>Bigger readable text</p>
+    </div>
+
+</div>
+
+</body>
+</html>

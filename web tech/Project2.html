@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Flexbox Demonstration</title>
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* 1. TEXT COPYING REQUIREMENT */
+        /* Changes text color to black and uses the browser highlight when copying/selecting */
+        *::selection {
+            color: black !important;
+            background-color: #b3d4fc; 
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: #20232a;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 15px;
+        }
+
+        /* 2. BUTTON HOVER/COPYING REQUIREMENT */
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #007bff; /* Blue when cursor points */
+        }
+
+        /* Hero Section */
+        .hero {
+            background-color: #3498db;
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* 3. GET STARTED BUTTON REQUIREMENT */
+        .btn-get-started {
+            margin-top: 25px;
+            background-color: #2c3e50;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+
+        .btn-get-started:hover {
+            background-color: #000000; /* Darker color on hover */
+        }
+
+        /* 4. FEATURES SECTION REQUIREMENT */
+        .section-title {
+            text-align: center;
+            margin: 50px 0 30px;
+            font-size: 28px;
+        }
+
+        .features-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            padding: 0 20px;
+        }
+
+        .card {
+            background-color: #eeeeee; /* Grey color box */
+            border-radius: 10px;
+            width: 320px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover; /* Places image as per visual proportions */
+            border-radius: 5px;
+            margin-bottom: 15px;
+            transition: transform 0.4s ease;
+        }
+
+        /* Box and Image both move upward on hover */
+        .card:hover {
+            transform: translateY(-20px);
+            box-shadow: 0 12px 20px rgba(0,0,0,0.2);
+        }
+        
+        .card:hover img {
+            transform: translateY(-5px); /* Extra slight nudge for the image */
+        }
+
+        /* Image Gallery */
+        .gallery-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            padding: 40px 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .gallery-item img {
+            width: 300px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .gallery-item img:hover {
+            transform: translateY(-15px); /* Image moves upward */
+        }
+
+        /* Footer & Quick Links */
+        footer {
+            background-color: #20232a;
+            color: #bdc3c7;
+            padding: 50px 20px 20px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            border-bottom: 1px solid #3e4148;
+            padding-bottom: 30px;
+        }
+
+        .footer-col h4 {
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .quick-links {
+            list-style: none;
+        }
+
+        .quick-links li {
+            margin-bottom: 10px;
+        }
+
+        /* 5. QUICK LINKS REQUIREMENT */
+        .quick-links a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .quick-links a:hover {
+            color: #007bff; /* Turns blue on hover */
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 25px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <header id="home-top">
+        <h1>CSS Flexbox Demonstration</h1>
+        <nav>
+            <a href="#home-top">Home</a>
+            <a href="#features-sec">About</a>
+            <a href="#gallery-sec">Services</a>
+            <a href="#home-top">Contact</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h2>Welcome to our Flexbox Demo</h2>
+        <p>Created by Charan</p>
+        <button class="btn-get-started">Get Started</button>
+    </section>
+
+    <h2 class="section-title" id="features-sec">Our Features</h2>
+    <div class="features-container">
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=400" alt="Feature 1">
+            <h3>Responsive Design</h3>
+            <p>High-quality flexible layouts for all devices.</p>
+        </div>
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=400" alt="Feature 2">
+            <h3>Clean Code</h3>
+            <p>Optimized CSS using modern Flexbox standards.</p>
+        </div>
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=400" alt="Feature 3">
+            <h3>Fast Loading</h3>
+            <p>Lightweight components for better performance.</p>
+        </div>
+    </div>
+
+    <h2 class="section-title" id="gallery-sec">Image Gallery</h2>
+    <div class="gallery-grid">
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=400" alt="Gallery 1"></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1472214103451-9374bd1c798e?w=400" alt="Gallery 2"></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=400" alt="Gallery 3"></div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>About Us</h4>
+                <p>Learn flexbox through practical <br> examples and interactive projects.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul class="quick-links">
+                    <li><a href="#home-top">Home</a></li>
+                    <li><a href="#home-top">About</a></li>
+                    <li><a href="#home-top">Services</a></li>
+                    <li><a href="#home-top">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Info</h4>
+                <p>Email: ashwinsamkumarcit@jerusalemengg.ac.in</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Flexbox Demo | "Signing Off Ashwin Sam Kumar"
+        </div>
+    </footer>
+
+</body>
+</html>

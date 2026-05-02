@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Events Demo</title>
+
+<style>
+body {
+    font-family: Arial;
+}
+
+/* Parent & Child */
+#parent {
+    background: lightblue;
+    padding: 40px;
+    margin-bottom: 20px;
+    border: 3px dashed red;
+}
+
+#child {
+    background: lightgreen;
+    padding: 30px;
+    border: 3px dashed red;
+}
+
+/* List */
+li {
+    border: 2px solid green;
+    margin: 10px;
+    padding: 10px;
+    list-style: none;
+    cursor: pointer;
+}
+
+button {
+    margin: 10px 5px;
+    padding: 8px;
+}
+</style>
+
+</head>
+<body>
+
+<!-- Event Capturing -->
+<div id="parent">
+    Parent Div
+    <div id="child">Child Div</div>
+</div>
+
+<!-- Event Delegation -->
+<h2>Event delegation</h2>
+<ul id="list">
+    <li>Item 1</li>
+    <li>Item 2</li>
+    <li>Item 3</li>
+</ul>
+<button id="addItem">Add item</button>
+
+<!-- preventDefault -->
+<h2>preventDefault example</h2>
+<a href="https://www.google.com" id="link">Go to Google</a>
+
+<form id="form">
+    <br><br>
+    <input type="text" placeholder="Enter text">
+    <button type="submit">Submit</button>
+</form>
+
+<!-- removeEventListener -->
+<h2>removeEventListener</h2>
+<button id="removeBtn">Click Me</button>
+<button id="stopBtn">Stop Click Event</button>
+
+<script>
+
+// Event Capturing
+document.getElementById("parent").addEventListener("click", function () {
+    console.log("Parent clicked (Capturing)");
+}, true);
+
+// stopPropagation
+document.getElementById("child").addEventListener("click", function (e) {
+    e.stopPropagation();
+    console.log("Propagation stopped");
+});
+
+// Event Delegation
+document.getElementById("list").addEventListener("click", function (e) {
+    if (e.target.tagName === "LI") {
+        alert("CLICKED: " + e.target.textContent);
+    }
+});
+
+// Add Item
+document.getElementById("addItem").addEventListener("click", function () {
+    let li = document.createElement("li");
+    li.textContent = "New Item";
+    document.getElementById("list").appendChild(li);
+});
+
+// preventDefault (link)
+document.getElementById("link").addEventListener("click", function (e) {
+    e.preventDefault();
+    alert("Default link action prevented");
+});
+
+// preventDefault (form)
+document.getElementById("form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    alert("Form submission prevented");
+});
+
+// removeEventListener
+function handleClick() {
+    alert("Button clicked");
+}
+
+const btn = document.getElementById("removeBtn");
+btn.addEventListener("click", handleClick);
+
+document.getElementById("stopBtn").addEventListener("click", function () {
+    btn.removeEventListener("click", handleClick);
+    alert("Event listener removed");
+});
+
+// Keyboard Events
+document.addEventListener("keydown", function (e) {
+    console.log("Keydown:", e.key);
+});
+
+document.addEventListener("keyup", function (e) {
+    console.log("Keyup:", e.key);
+});
+
+</script>
+
+</body>
+</html>

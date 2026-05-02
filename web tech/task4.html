@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Layouts Summary</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+            height: 1200px; /* To allow scrolling for 'fixed' effect */
+        }
+
+        h2 { color: #333; border-bottom: 1px solid #ccc; padding-bottom: 5px; }
+
+        /* 1. Static */
+        .static-box {
+            position: static;
+            background-color: #e0e0e0;
+            padding: 10px;
+            margin-bottom: 20px;
+        }
+
+        /* 2. Relative */
+        .relative-box {
+            position: relative;
+            top: 10px;
+            left: 20px;
+            background-color: #add8e6;
+            padding: 10px;
+            margin-bottom: 30px;
+            border: 1px solid #888;
+        }
+
+        /* 3. Absolute */
+        .absolute-container {
+            position: relative;
+            height: 100px;
+            background-color: #fffde7;
+            border: 1px solid #ffe082;
+            margin-bottom: 20px;
+        }
+        .absolute-box {
+            position: absolute;
+            right: 10px;
+            top: 10px;
+            background-color: #ffb74d;
+            padding: 10px;
+            border: 1px solid red;
+        }
+
+        /* 4. Fixed */
+        .fixed-box {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: #9575cd;
+            color: white;
+            text-align: center;
+            padding: 5px;
+            font-size: 12px;
+            z-index: 1000;
+        }
+
+        /* 5. Float */
+        .float-container {
+            overflow: auto;
+            margin-bottom: 20px;
+        }
+        .float-left {
+            float: left;
+            width: 45%;
+            background-color: #64b5f6;
+            padding: 10px;
+            color: white;
+        }
+        .float-right {
+            float: right;
+            width: 45%;
+            background-color: #4db6ac;
+            padding: 10px;
+            color: white;
+        }
+
+        /* 6. Z-index */
+        .z-container {
+            position: relative;
+            height: 120px;
+        }
+        .red-square {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background-color: #ef5350;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+        .blue-square {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background-color: #1e88e5;
+            top: 20px;
+            left: 20px;
+            z-index: 2; /* This sits on top */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="fixed-box">Position: Fixed (I stay at the top while you scroll)</div>
+
+    <br><br> <h1>CSS Day 4 - Layouts (Part 1)</h1>
+
+    <h2>Position: Static</h2>
+    <div class="static-box">This is normal document flow.</div>
+
+    <h2>Position: Relative</h2>
+    <div class="relative-box">I am moved 10px down and 20px left from my original spot.</div>
+
+    <h2>Position: Absolute</h2>
+    <div class="absolute-container">
+        (Parent Container)
+        <div class="absolute-box">Absolute box at the top-right</div>
+    </div>
+
+    <h2>Float</h2>
+    <div class="float-container">
+        <div class="float-left">Float: Left</div>
+        <div class="float-right">Float: Right</div>
+    </div>
+
+    <h2>Z-index</h2>
+    <div class="z-container">
+        <div class="red-square"></div>
+        <div class="blue-square"></div>
+    </div>
+
+</body>
+</html>

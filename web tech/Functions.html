@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+   body{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to right, #4facfe, #00f2fe);
+    text-align: center;
+    margin: 0;
+    padding: 0;
+}
+
+h2{
+    background-color: #222;
+    color: #fff;
+    padding: 15px;
+    margin: 0;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+#output{
+    display: block;
+    width: 80%;
+    margin: 30px auto;
+    padding: 20px;
+    background-color: #ffffff;
+    color: #333;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    text-align: left;
+    font-size: 16px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+</style>
+<body>
+    <h2>function topic</h2>
+    <pre id="output"></pre>
+</body>
+<script>
+    let output="";
+
+    output += "function declaration\n";
+
+    function add(a,b){
+        return a+b;
+    }
+    output += "ADD: " + add(2,3) + "\n";
+
+    output += "function expression\n";
+    let mul = function(c,d){
+        return c*d;
+    };
+    output += "Multiplication: " + mul(2,3) + "\n";
+
+    output += "function arrow\n";
+    let sub=(a,b) => a-b;
+    output += "Sub: " + sub(5,2) + "\n";
+
+    output += "parameter and return\n";
+    function greet(name){
+        return "hello " + name;
+    }
+    output += greet("Ashwin") + "\n";
+
+    output += "default parameter\n";
+    function welcome(user="Ashwin Sam Kumar"){
+        return "welcome " + user;
+    }
+    output += welcome() + "\n";
+
+    output += "rest parameter\n";
+    function small(...numbers){
+       let sum=0;
+       for(let n of numbers){
+        sum += n;
+       }
+       return sum;
+    }
+    output += "sum: " + small(1,2,3,4,5,6,7) + "\n";
+
+    output += "argument object\n";
+    function showArgs(){
+        output += "total args: " + arguments.length + "\n";
+    }
+    showArgs(1,2,3);
+
+    output += "Scope\n";
+    let gol="global";
+    function textscope(){
+       let fun="function";
+       output += gol + "\n";
+       output += fun + "\n"; 
+    }
+    textscope();
+
+    {
+        let blo="block";
+        output += blo + "\n";
+    }
+
+    output += "closure\n";
+    function outer(){
+        let count=0;
+        function inner(){
+            count++;
+            return count;
+        }
+        return inner;
+    }
+    let counter=outer();
+    output += counter() + "\n";
+    output += counter() + "\n";
+
+    output += "function hoisting into front\n";
+    hoisted();
+    function hoisted(){
+        output += "Hoisting my function\n";
+    }
+
+    output += "\nfunction life\n";
+    (function (){
+        output += "life";
+    })();
+
+    document.getElementById("output").innerText=output;
+
+</script>
+</html>

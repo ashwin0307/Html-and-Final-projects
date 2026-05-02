@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>String</title>
+</head>
+<style>
+    body{
+        margin: 0;
+        padding: 20px;
+        font-family: Arial, sans-serif;
+        background-color: #121212;
+        color: #f5f5f5;
+        text-align: center;
+        line-height: 1.6;
+    }
+    h2{
+        color: blue;
+        background-color: aliceblue;
+        border-radius: 20px;
+        border: 3px solid black;
+        padding: 10px;
+    }
+    pre{
+        background-color: whitesmoke;
+        padding: 10px;
+    }
+    #output{
+        text-align: left;
+        margin: 20px;
+        padding: 20px;
+        background-color: aquamarine;
+        line-height: 2;
+        color: black;
+    }
+</style>
+<body>
+    <h2>JavaScript → String</h2>
+    <pre id="output"><u>output</u></pre>
+</body>
+<script>
+    let output = "";
+    let str = "Hello World JS";
+    output += "String: " + str + "\n\n";
+    output += "Methods\n";
+    output += "Length: " + str.length + "\n\n";
+    output += "Immutability\n";
+    let newS = str.replace("Hello", "Hi");
+    output += "New String: " + newS + "\n";
+    output += "Original String: " + str + "\n\n";
+    output+="Access the char\n";
+    output+="Index 3 char: "+str[3]+"\n\n";
+    output+="Upper and Lower\n";
+    output+=str.toUpperCase()+"\n";
+    output+=str.toLowerCase()+"\n\n";
+    output += "Search Methods\n";
+    output += "indexOf 'World': " + str.indexOf("World") + "\n";
+    output += "includes 'JS': " + str.includes("JS") + "\n\n";
+    output += "Slice & Substring\n";
+    output += "slice(2,7): " + str.slice(2,7) + "\n";
+    output += "substring(2,4): " + str.substring(2,4) + "\n\n";
+    let str2 = "apple apple mango apple";
+    output += "Replace All\n";
+    output += str2.replaceAll("apple","orange") + "\n\n";
+    let str3 = "   Hello Trim   ";
+    output += "Trim\n";
+    output += "Before: '" + str3 + "'\n";
+    output += "After: '" + str3.trim() + "'\n\n";
+    let str4 = "one,two,three";
+    output += "Split\n";
+    output += str4.split(",") + "\n\n";
+    let str5 = "   JavaScript   ";
+    let trimmed = str5.trim();
+    output += "Start & End Check\n";
+    output += "Starts with 'Java': " + trimmed.startsWith("Java") + "\n";
+    output += "Ends with 'Script': " + trimmed.endsWith("Script") + "\n\n";
+    let a = "JavaScript";
+    let b = "awesome";
+    output += "Template Literal\n";
+    output += `${a} is ${b}!\n\n`;
+    output += "Multi-line String\n";
+    let multi = `This is line 1
+This is line 2
+This is line 3`;
+    output += multi + "\n\n";
+    output += "Expression\n";
+    output += `5 + 5 = ${5+5}\n\n`;
+    output += "Concatenation\n";
+    output += "Hello" + " " + "World\n";
+    document.getElementById("output").innerText = output;
+</script>
+</html>

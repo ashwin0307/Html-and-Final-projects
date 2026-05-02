@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<style>
+    body {
+        font-family: 'Times New Roman', Times, serif;
+        height: 700px;
+    }
+
+    .static {
+        position: static;
+        background-color: aqua;
+        padding: 10px;
+        margin: 20px;
+    }
+
+    .relative {
+        position: relative;
+        top: 20px;
+        left: 20px;
+        background-color: blue;
+        padding: 10px;
+        margin: 20px;
+    }
+
+    .parent {
+        position: relative;
+        height: 200px;
+        border: 2px solid black;
+        margin: 20px;
+    }
+
+    .absolute {
+        position: absolute;
+        top: 300px;
+        right: 20px;
+        background-color: rgb(21, 123, 212);
+        padding: 20px;
+    }
+
+    .fixed {
+        position: fixed;
+        background-color: blueviolet;
+        top: 0px;
+        padding: 10px;
+    }
+</style>
+
+<body>
+    <h1> Postion property Demo </h1>
+
+    <h3> 1.Static(Default) </h3>
+    <div class="static">I am static(no moves)</div>
+
+    <h3> 2.Relative </h3>
+    <div class="relative">I move from my orignal position</div>
+
+    <h3> 3.Absolute </h3>
+    <div class="absolute">I am absolute</div>
+
+    <h3> 4.Fixced </h3>
+    <div class="fixed">I stay fixed on screen</div>
+
+</body>
+</html>

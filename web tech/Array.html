@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Day 3</title>
+</head>
+
+<style>
+    body{
+        font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+        background-color: aliceblue;
+        text-align: center;
+
+    }
+    H3{
+        align-items: center;
+        padding: 20px;
+        color: aliceblue;
+        background-color: black;
+        border-radius: 20px;
+    }
+    pre{
+        background-color: rgb(114, 240, 240);
+    }
+    #output{
+        text-align: left;
+        margin: 20px;
+        padding: 20px;
+        background-color: rgb(214, 245, 76);
+        line-height: 2.6;
+    }
+</style>
+
+<body>
+    <H3>Java script -> Array </H3>
+    <pre id="output">Output</pre>
+</body>
+
+<script>
+    let output="";
+    let number=[1,2,3,4,5];
+    output+="  Original array: "+number+"\n\n";
+
+   
+    let mix=[1,"text",true,2.5];
+    output+="Different datatypes: "+mix+"\n\n";
+
+
+    output+="Main ForEach\n\n";
+    number.forEach(function(n){
+        output+=n+"\n\n";
+    });
+
+
+    output+="Main map \n";
+    let doubled=number.map(function(n){
+        return n*2;
+    });
+    output +=doubled+"\n\n"
+
+    
+    let cube=number.map(function(n){
+        return n*n*n;
+    });
+    output+="Cube: "+cube+"\n\n";
+
+
+    output+="Main Filter\n";
+    let filter=number.filter(function(n){
+        return n>2; 
+    });
+     output +=filter+"\n\n"
+
+     
+     let mixNum=[2,3.5,4,6.2,8];
+     let even=mixNum.filter(function(n){
+        return n%2==0;
+     });
+     output+="Divisible by 2: "+even+"\n\n";
+
+
+      output+="Main reduce\n";
+    let sum=number.reduce(function(acc,n){
+        return acc+n; 
+    } ,0);
+     output +=sum+"\n\n"
+
+     output+="Main destructing\n";
+     let[first, second]=number;
+     output+="first:"+first+" second:"+second+"\n\n";
+
+     
+     let uptoTen=[...number,6,7,8,9,10];
+     output+="Upto 10: "+uptoTen+"\n\n";
+
+
+     output+="Main Spread\n";
+     let arr=[...number,6,7];
+     output+= arr+"\n\n";
+
+    
+     let more=[...arr,8,9,10];
+     output+="More values: "+more+"\n\n";
+
+
+     output+="Maian Find \n";
+     let found=number.find(function(n){
+        return n==3;   
+     });
+     output +=found+"\n\n";
+
+
+  
+     let index=uptoTen.findIndex(function(n){
+        return n==7;
+     });
+     output+="Index of 7: "+index+"\n\n";
+
+
+   
+     let someCheck=number.some(function(n){
+        return n>4;
+     });
+     output+="Any number >4: "+someCheck+"\n\n";
+     
+ document.getElementById("output").innerText=output;
+</script>
+</html>

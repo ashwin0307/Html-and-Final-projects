@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CSS Layout</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+            margin: 0;
+        }
+
+        h2 {
+            text-align: center;
+            padding: 15px;
+            background: #e3f2fd;
+        }
+
+        /* Main container */
+        .container {
+            width: 90%;
+            margin: auto;
+        }
+
+        /* Section style */
+        .section {
+            background: white;
+            margin: 15px 0;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        /* Box styles */
+        .box {
+            padding: 10px;
+            margin: 5px 0;
+        }
+
+        .padding { background: #cfe8f3; }
+        .border {
+            border: 2px solid blue;
+        }
+        .margin {
+            background: #ffeaa7;
+            margin: 15px;
+        }
+
+        /* Display layout */
+        .flex-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .inline-box {
+            background: #74b9ff;
+            padding: 10px;
+            flex: 1;
+            text-align: center;
+        }
+
+        .block-box {
+            background: #ff7675;
+            padding: 10px;
+            margin-top: 10px;
+        }
+
+        /* Alignment */
+        .center-text {
+            text-align: center;
+            background: #81ecec;
+            padding: 10px;
+        }
+
+        .center-box {
+            width: 200px;
+            margin: 10px auto;
+            background: #55efc4;
+            text-align: center;
+            padding: 10px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <h2>CSS Day 3 - Box Model</h2>
+
+    <div class="container">
+
+        <!-- Padding -->
+        <div class="section">
+            <h3>Padding</h3>
+            <div class="box padding">Padding inside element</div>
+        </div>
+
+        <!-- Border -->
+        <div class="section">
+            <h3>Border</h3>
+            <div class="box border">Border around element</div>
+        </div>
+
+        <!-- Margin -->
+        <div class="section">
+            <h3>Margin</h3>
+            <div class="box margin">Margin outside element</div>
+        </div>
+
+        <!-- Display -->
+        <div class="section">
+            <h3>Display Property</h3>
+
+            <div class="block-box">Block Element</div>
+
+            <div class="flex-row">
+                <div class="inline-box">Box 1</div>
+                <div class="inline-box">Box 2</div>
+                <div class="inline-box">Box 3</div>
+            </div>
+        </div>
+
+        <!-- Alignment -->
+        <div class="section">
+            <h3>Alignment</h3>
+            <div class="center-text">Center aligned text</div>
+            <div class="center-box">Centered using margin auto</div>
+        </div>
+
+    </div>
+
+</body>
+</html>
